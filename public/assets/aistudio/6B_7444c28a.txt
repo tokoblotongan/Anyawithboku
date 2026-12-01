@@ -1,0 +1,13 @@
+import type { MotionParams, Level } from "../../../src/sim/types";
+
+export const FIXTURE_PARAMS: MotionParams = {
+  bodyW: 0.5, gravity: 20, maxFallSpeed: 20,
+  walkSpeed: 3, runSpeed: 5, sneakSpeed: 1.5, crawlSpeed: 0.8,
+  accelGround: 40, decelGround: 60, accelAir: 15,
+  coyoteSec: 0.1, jumpBufferSec: 0.1,
+  hardLandSpeed: 10, hardLandLockSec: 0.3,
+};
+
+// Level fixture minimal (bukan lv1): g1/g2 dengan celah 1.5 (ditch),
+// fence1 (crawlUnderClearance 0.6), truck1 (0.55), cp1 di x=30, cp2 di x=60.
+export function makeFixtureLevel(): Level { /* ... konstruksi data ... */ }

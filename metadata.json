@@ -1,0 +1,6 @@
+{
+  "name": "ANYA",
+  "description": "Game 2.5D side-scrolling stealth-platformer",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

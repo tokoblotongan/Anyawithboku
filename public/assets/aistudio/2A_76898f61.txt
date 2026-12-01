@@ -1,0 +1,4 @@
+import type { Level, Box, Solid } from "./types";
+
+export function buildSolids(level: Level): Solid[];
+export function isSolidActive(solid: Solid, openIds: ReadonlySet<string>): boolean;

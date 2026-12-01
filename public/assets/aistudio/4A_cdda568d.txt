@@ -1,0 +1,32 @@
+import type {
+  InputFrame, Level, MotionParams, SimState, SimEvent, Solid,
+} from "./types";
+
+export type PlayerStep = {
+  state: SimState;
+  events: SimEvent[];
+};
+
+/**
+ * Satu langkah gerak pemain. Murni: tidak memutasi `state` maupun `input`.
+ * `level.player.standH/crouchH/crawlH` menentukan tinggi kotak tubuh.
+ * `dt` diasumsikan 1/60 (didefinisikan di world.ts).
+ */
+export function stepPlayer(
+  state: SimState,
+  input: InputFrame,
+  params: MotionParams,
+  level: Level,
+  solids: readonly Solid[]
+): PlayerStep;
+
+/** Tinggi kotak tubuh untuk postur tertentu (dipakai world dan tes). */
+export function bodyHeight(level: Level, posture: SimState["player"]["posture"]): number;
+
+/** Kotak tubuh pemain pada posisi/kepemilikan posture saat ini. */
+export function playerBox(
+  level: Level,
+  params: MotionParams,
+  pos: { x: number; y: number },
+  posture: SimState["player"]["posture"]
+): import("./types").Box;

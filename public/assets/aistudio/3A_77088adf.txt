@@ -1,0 +1,25 @@
+import type { Box, Solid } from "./types";
+
+export type SweepResult = {
+  pos: { x: number; y: number };     // posisi kiri-bawah setelah sapuan
+  hitX: boolean;
+  hitY: boolean;
+  hitDirY: -1 | 0 | 1;               // -1 = menabrak lantai, +1 = langit-langit
+};
+
+/**
+ * Sapuan AABB terhadap solids, per sumbu x lalu y, dengan sub-langkah
+ * sehingga tidak tunneling hingga kecepatan maxFallSpeed.
+ */
+export function sweepBox(
+  box: Box,
+  dx: number,
+  dy: number,
+  solids: readonly Solid[]
+): SweepResult;
+
+/** Jarak bebas di atas kotak hingga maxUp (meter, >=0). */
+export function headroom(box: Box, solids: readonly Solid[], maxUp: number): number;
+
+/** Tumpang tindih ketat (strict) antara dua kotak. */
+export function overlaps(a: Box, b: Box): boolean;

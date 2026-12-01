@@ -1,0 +1,67 @@
+import type { Level, Vec2, AnimState, InputFrame, SimEvent } from "../level/types";
+
+export type { Level, Vec2, AnimState, InputFrame, SimEvent };
+
+/** Kotak dengan sudut kiri-bawah (x,y) dan ukuran (w,h). y ke atas. */
+export type Box = { x: number; y: number; w: number; h: number };
+
+export type MotionParams = {
+  bodyW: number;
+  gravity: number;
+  maxFallSpeed: number;
+  walkSpeed: number;
+  runSpeed: number;
+  sneakSpeed: number;
+  crawlSpeed: number;
+  accelGround: number;
+  decelGround: number;
+  accelAir: number;
+  coyoteSec: number;
+  jumpBufferSec: number;
+  hardLandSpeed: number;
+  hardLandLockSec: number;
+};
+
+export type Posture = "stand" | "crouch" | "crawl";
+
+export type SolidKind = "static" | "door" | "gate";
+
+export type Solid = {
+  id: string;
+  box: Box;
+  kind: SolidKind;
+};
+
+/** SimState sesuai CONTRACT + field internal untuk tahap B1. */
+export type SimState = {
+  // — kontrak —
+  player: {
+    pos: Vec2;          // tengah-kaki (x tengah, y kaki)
+    vel: Vec2;
+    posture: Posture;
+    facing: 1 | -1;
+    grounded: boolean;
+    flags: string[];    // flag item/kejadian (mis. "hasKey"); di sini hanya untuk checkpoint
+  };
+  anim: AnimState;
+  checkpoint: { id: string | null; x: number; y: number; flags: string[] };
+  alarm: boolean;
+  caught: boolean;
+  time: number;
+
+  // — internal tahap B1 —
+  coyote: number;          // sisa waktu coyote (detik)
+  jumpBuffer: number;      // sisa buffer lompat (detik)
+  landLock: number;        // sisa anim lock pendaratan keras (detik)
+  wasGrounded: boolean;    // grounded pada langkah sebelumnya
+  lastCheckpointIndex: number; // indeks terakhir yang terlewati (monoton naik)
+};
+
+export type World = {
+  level: Level;
+  params: MotionParams;
+  solids: Solid[];
+  state: SimState;
+};
+
+export type StepResult = { world: World; events: SimEvent[] };
